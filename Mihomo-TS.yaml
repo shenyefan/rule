@@ -3,7 +3,14 @@ proxy-groups:
     icon: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Icon/Proxy.png
     include-all: true
     type: select
-      
+
+  - name: Tailscale
+    icon: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Icon/LAN.png
+    type: select
+    proxies:
+      - TS
+      - DIRECT
+
   - name: AdBlock
     icon: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Icon/Ad.png
     type: select
@@ -20,7 +27,7 @@ proxy-groups:
       - Japan
       - Singapore
       - Korea
-      
+
   - name: PayPal
     icon: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Icon/PayPal.png
     type: select
@@ -235,6 +242,14 @@ proxy-groups:
     tolerance: 50
 
 rule-providers:
+  Tailscale:
+    url: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Rules/Tailscale/Tailscale.list
+    path: ./ruleset/Tailscale/Tailscale.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+
   AdBlock:
     url: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Rules/Ads/Advertising.list
     path: ./ruleset/Ads/Advertising.list
@@ -242,7 +257,7 @@ rule-providers:
     interval: 86400
     format: text
     type: http
-  
+
   AI:
     url: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Rules/AI/AI.list
     path: ./ruleset/AI/AI.list
@@ -250,7 +265,7 @@ rule-providers:
     interval: 86400
     format: text
     type: http
-    
+
   PayPal:
     url: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Rules/PayPal/PayPal.list
     path: ./ruleset/PayPal/PayPal.list
@@ -258,7 +273,7 @@ rule-providers:
     interval: 86400
     format: text
     type: http
-    
+
   Apple:
     url: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Rules/Apple/Apple.list
     path: ./ruleset/Apple/Apple.list
@@ -365,6 +380,7 @@ rule-providers:
 
 rules:
   - "GEOIP,LAN,DIRECT"
+  - "RULE-SET,Tailscale,Tailscale"
   - "RULE-SET,AdBlock,AdBlock"
   - "RULE-SET,AI,AI"
   - "RULE-SET,PayPal,PayPal"

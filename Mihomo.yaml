@@ -3,19 +3,6 @@ proxy-groups:
     icon: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Icon/Proxy.png
     include-all: true
     type: select
-
-  - name: Land
-    icon: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Icon/Hijacking.png
-    type: select
-    include-all: true
-    filter: (?i)Land -
-    
-  - name: Tailscale
-    icon: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Icon/LAN.png
-    type: select
-    proxies:
-      - TS
-      - DIRECT
       
   - name: AdBlock
     icon: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Icon/Ad.png
@@ -29,7 +16,6 @@ proxy-groups:
     type: select
     proxies:
       - Meow
-      - Land
       - United States
       - Japan
       - Singapore
@@ -45,7 +31,6 @@ proxy-groups:
       - Singapore
       - Korea
       - Meow
-      - Land
 
   - name: Apple
     icon: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Icon/Apple.png
@@ -59,7 +44,6 @@ proxy-groups:
       - Singapore
       - Korea
       - Meow
-      - Land
 
   - name: Microsoft
     icon: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Icon/Microsoft.png
@@ -73,7 +57,6 @@ proxy-groups:
       - Singapore
       - Korea
       - Meow
-      - Land
 
   - name: Google
     icon: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Icon/Google.png
@@ -86,7 +69,6 @@ proxy-groups:
       - Singapore
       - Korea
       - Meow
-      - Land
       - DIRECT
 
   - name: Telegram
@@ -100,7 +82,6 @@ proxy-groups:
       - Singapore
       - Korea
       - Meow
-      - Land
 
   - name: Twitter
     icon: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Icon/Twitter.png
@@ -113,7 +94,6 @@ proxy-groups:
       - Singapore
       - Korea
       - Meow
-      - Land
 
   - name: AppleTV
     icon: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Icon/AppleTV.png
@@ -126,7 +106,6 @@ proxy-groups:
       - Singapore
       - Korea
       - Meow
-      - Land
 
   - name: YouTube
     icon: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Icon/YouTube.png
@@ -139,7 +118,6 @@ proxy-groups:
       - Singapore
       - Korea
       - Meow
-      - Land
 
   - name: Netflix
     icon: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Icon/Netflix.png
@@ -152,7 +130,6 @@ proxy-groups:
       - Singapore
       - Korea
       - Meow
-      - Land
 
   - name: Disney
     icon: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Icon/Disney.png
@@ -165,7 +142,6 @@ proxy-groups:
       - Singapore
       - Korea
       - Meow
-      - Land
 
   - name: Bahamut
     icon: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Icon/Bahamut.png
@@ -174,7 +150,6 @@ proxy-groups:
       - Taiwan
       - Hong Kong
       - Meow
-      - Land
 
   - name: Bilibili
     icon: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Icon/Bilibili.png
@@ -183,7 +158,6 @@ proxy-groups:
       - DIRECT
       - Taiwan
       - Hong Kong
-      - Land
       - Meow
 
   - name: SteamCN
@@ -197,7 +171,6 @@ proxy-groups:
       - United States
       - Singapore
       - Korea
-      - Land
       - Meow
 
   - name: Game
@@ -211,7 +184,6 @@ proxy-groups:
       - United States
       - Singapore
       - Korea
-      - Land
       - DIRECT
 
   - name: Hong Kong
@@ -263,14 +235,6 @@ proxy-groups:
     tolerance: 50
 
 rule-providers:
-  Tailscale:
-    url: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Rules/Tailscale/Tailscale.list
-    path: ./ruleset/Tailscale/Tailscale.list
-    behavior: classical
-    interval: 86400
-    format: text
-    type: http
-    
   AdBlock:
     url: https://raw.githubusercontent.com/shenyefan/rule/refs/heads/main/Rules/Ads/Advertising.list
     path: ./ruleset/Ads/Advertising.list
@@ -401,7 +365,6 @@ rule-providers:
 
 rules:
   - "GEOIP,LAN,DIRECT"
-  - "RULE-SET,Tailscale,Tailscale"
   - "RULE-SET,AdBlock,AdBlock"
   - "RULE-SET,AI,AI"
   - "RULE-SET,PayPal,PayPal"
