@@ -1,6 +1,6 @@
 # NAME: Whatsapp
 # REPO: https://github.com/shenyefan/rule
-# UPDATED: 2026-12-20 09:06:58 UTC
+# UPDATED: 2026-12-21 10:13:56 UTC
 DOMAIN,graph.facebook.com
 DOMAIN-SUFFIX,bintray.com
 DOMAIN-SUFFIX,whatsapp.biz
